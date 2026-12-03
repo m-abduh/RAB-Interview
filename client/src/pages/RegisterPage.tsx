@@ -17,24 +17,37 @@ export default function RegisterPage() {
       await register(form.name, form.email, form.password, form.password_confirmation);
       navigate('/projects');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Register failed.');
+      const msg = err.response?.data?.message || err.response?.data?.errors?.email?.[0] || 'Registrasi gagal.';
+      setError(msg);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="container auth-box">
-      <h1>Register</h1>
-      <form onSubmit={onSubmit} className="card form">
-        <label>Nama<input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required /></label>
-        <label>Email<input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} type="email" required /></label>
-        <label>Password<input value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} type="password" required /></label>
-        <label>Konfirmasi Password<input value={form.password_confirmation} onChange={(e) => setForm({ ...form, password_confirmation: e.target.value })} type="password" required /></label>
-        {error && <p className="error">{error}</p>}
-        <button disabled={loading} type="submit">{loading ? 'Loading...' : 'Register'}</button>
-      </form>
-      <p>Sudah punya akun? <Link to="/login">Login</Link></p>
+    <div className="auth-shell">
+      <div className="auth-box">
+        <div className="eyebrow">RAB App</div>
+        <h1>Buat Akun</h1>
+        <p>Daftar untuk mulai mengelola RAB proyek.</p>
+        <form onSubmit={onSubmit} className="card auth-card form">
+          <label className="field">Nama Lengkap
+            <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Contoh: Budi Santoso" required />
+          </label>
+          <label className="field">Email
+            <input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} type="email" placeholder="Contoh: budi@email.com" required />
+          </label>
+          <label className="field">Password
+            <input value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} type="password" placeholder="Minimal 8 karakter" required />
+          </label>
+          <label className="field">Konfirmasi Password
+            <input value={form.password_confirmation} onChange={(e) => setForm({ ...form, password_confirmation: e.target.value })} type="password" placeholder="Ulangi password" required />
+          </label>
+          {error && <p className="error">{error}</p>}
+          <button className="btn btn-primary" disabled={loading} type="submit">{loading ? 'Memproses...' : 'Daftar'}</button>
+        </form>
+        <p style={{ marginTop: 20, textAlign: 'center', color: '#64748b' }}>Sudah punya akun? <Link to="/login">Masuk</Link></p>
+      </div>
     </div>
   );
 }

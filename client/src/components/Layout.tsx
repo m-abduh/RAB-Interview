@@ -13,10 +13,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div>
       <nav className="nav">
-        <Link to="/projects" className="brand">RAB App</Link>
+        <Link to="/projects" className="brand">RAB<span>App</span></Link>
         <div className="nav-right">
           <span>{user?.name}</span>
-          <button onClick={onLogout}>Logout</button>
+          <button className="btn btn-ghost btn-sm" onClick={onLogout}>Logout</button>
         </div>
       </nav>
       <main className="container">{children}</main>

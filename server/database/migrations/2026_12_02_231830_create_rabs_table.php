@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('project_id')->constrained()->cascadeOnDelete();
             $table->string('name');
-            $table->string('period')->nullable();
+            $table->date('period_start')->nullable();
+            $table->date('period_end')->nullable();
             $table->text('notes')->nullable();
             $table->string('status')->default('draft');
             $table->timestamps();

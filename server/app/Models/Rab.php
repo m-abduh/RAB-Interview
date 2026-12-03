@@ -14,10 +14,19 @@ class Rab extends Model
     protected $fillable = [
         'project_id',
         'name',
-        'period',
+        'period_start',
+        'period_end',
         'notes',
         'status',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'period_start' => 'date:Y-m-d',
+            'period_end' => 'date:Y-m-d',
+        ];
+    }
 
     public function project(): BelongsTo
     {

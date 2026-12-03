@@ -18,22 +18,30 @@ export default function LoginPage() {
       await login(email, password);
       navigate('/projects');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Login failed.');
+      setError(err.response?.data?.message || 'Login gagal. Periksa email dan password.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="container auth-box">
-      <h1>Login</h1>
-      <form onSubmit={onSubmit} className="card form">
-        <label>Email<input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required /></label>
-        <label>Password<input value={password} onChange={(e) => setPassword(e.target.value)} type="password" required /></label>
-        {error && <p className="error">{error}</p>}
-        <button disabled={loading} type="submit">{loading ? 'Loading...' : 'Login'}</button>
-      </form>
-      <p>Belum punya akun? <Link to="/register">Register</Link></p>
+    <div className="auth-shell">
+      <div className="auth-box">
+        <div className="eyebrow">RAB App</div>
+        <h1>Masuk</h1>
+        <p>Kelola anggaran proyek konstruksi Anda.</p>
+        <form onSubmit={onSubmit} className="card auth-card form">
+          <label className="field">Email
+            <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Contoh: nama@email.com" required />
+          </label>
+          <label className="field">Password
+            <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Masukkan password Anda" required />
+          </label>
+          {error && <p className="error">{error}</p>}
+          <button className="btn btn-primary" disabled={loading} type="submit">{loading ? 'Memproses...' : 'Masuk'}</button>
+        </form>
+        <p style={{ marginTop: 20, textAlign: 'center', color: '#64748b' }}>Belum punya akun? <Link to="/register">Daftar</Link></p>
+      </div>
     </div>
   );
 }

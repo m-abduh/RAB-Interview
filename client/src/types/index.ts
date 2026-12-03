@@ -32,7 +32,8 @@ export interface Rab {
   id: number;
   project_id: number;
   name: string;
-  period?: string | null;
+  period_start?: string | null;
+  period_end?: string | null;
   notes?: string | null;
   status: 'draft' | 'approved' | 'archived';
   categories?: RabCategory[];

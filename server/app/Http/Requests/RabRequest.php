@@ -20,7 +20,8 @@ class RabRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'period' => ['nullable', 'string', 'max:100'],
+            'period_start' => ['nullable', 'date'],
+            'period_end' => ['nullable', 'date', 'after_or_equal:period_start'],
             'notes' => ['nullable', 'string'],
             'status' => ['nullable', Rule::in(['draft', 'approved', 'archived'])],
         ];
