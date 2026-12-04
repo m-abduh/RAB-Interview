@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { ui } from '../ui';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -25,28 +26,28 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="auth-shell">
-      <div className="auth-box">
-        <div className="eyebrow">RAB App</div>
-        <h1>Buat Akun</h1>
-        <p>Daftar untuk mulai mengelola RAB proyek.</p>
-        <form onSubmit={onSubmit} className="card auth-card form">
-          <label className="field">Nama Lengkap
-            <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Contoh: Budi Santoso" required />
+    <div className="grid min-h-screen place-items-center p-6">
+      <div className="w-full max-w-[460px]">
+        <div className={ui.eyebrow}>RAB App</div>
+        <h1 className="m-0 mb-2 text-[2rem] font-bold tracking-[-0.03em] text-ink">Buat Akun</h1>
+        <p className="m-0 mb-6 text-muted">Daftar untuk mulai mengelola RAB proyek.</p>
+        <form onSubmit={onSubmit} className={`${ui.cardStatic} ${ui.form} p-7`}>
+          <label className={ui.field}>Nama Lengkap
+            <input className={ui.input} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Contoh: Budi Santoso" required />
           </label>
-          <label className="field">Email
-            <input value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} type="email" placeholder="Contoh: budi@email.com" required />
+          <label className={ui.field}>Email
+            <input className={ui.input} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} type="email" placeholder="Contoh: budi@email.com" required />
           </label>
-          <label className="field">Password
-            <input value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} type="password" placeholder="Minimal 8 karakter" required />
+          <label className={ui.field}>Password
+            <input className={ui.input} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} type="password" placeholder="Minimal 8 karakter" required />
           </label>
-          <label className="field">Konfirmasi Password
-            <input value={form.password_confirmation} onChange={(e) => setForm({ ...form, password_confirmation: e.target.value })} type="password" placeholder="Ulangi password" required />
+          <label className={ui.field}>Konfirmasi Password
+            <input className={ui.input} value={form.password_confirmation} onChange={(e) => setForm({ ...form, password_confirmation: e.target.value })} type="password" placeholder="Ulangi password" required />
           </label>
-          {error && <p className="error">{error}</p>}
-          <button className="btn btn-primary" disabled={loading} type="submit">{loading ? 'Memproses...' : 'Daftar'}</button>
+          {error && <p className={ui.error}>{error}</p>}
+          <button className={ui.btnPrimary} disabled={loading} type="submit">{loading ? 'Memproses...' : 'Daftar'}</button>
         </form>
-        <p style={{ marginTop: 20, textAlign: 'center', color: '#64748b' }}>Sudah punya akun? <Link to="/login">Masuk</Link></p>
+        <p className="mt-5 text-center text-muted">Sudah punya akun? <Link to="/login">Masuk</Link></p>
       </div>
     </div>
   );

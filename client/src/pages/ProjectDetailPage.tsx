@@ -4,6 +4,7 @@ import api from '../api/client';
 import Layout from '../components/Layout';
 import Modal from '../components/Modal';
 import type { Project, Rab } from '../types';
+import { ui } from '../ui';
 
 const empty = { name: '', period_start: '', period_end: '', notes: '', status: 'draft' as Rab['status'] };
 
@@ -51,58 +52,59 @@ export default function ProjectDetailPage() {
     await load();
   };
 
-  if (!project) return <Layout><div className="empty-state"><p>Memuat data proyek...</p></div></Layout>;
+  if (!project) return <Layout><div className={ui.empty}><p className="m-0">Memuat data proyek...</p></div></Layout>;
 
   const rabs = project.rabs || [];
+  const badgeClass = (s: Rab['status']) => s === 'approved' ? ui.badgeActive : s === 'archived' ? ui.badgeCompleted : ui.badgeDraft;
 
   return (
     <Layout>
-      <Link to="/projects" className="back-link">← Kembali ke Proyek</Link>
-      <div className="page-header">
+      <Link to="/projects" className={ui.backLink}>← Kembali ke Proyek</Link>
+      <div className={ui.pageHeader}>
         <div>
-          <div className="eyebrow">Detail Proyek</div>
-          <h1>{project.name}</h1>
-          <p>{project.client_name || 'Klien belum diisi'} · {project.location || 'Lokasi belum diisi'}</p>
+          <div className={ui.eyebrow}>Detail Proyek</div>
+          <h1 className={ui.title}>{project.name}</h1>
+          <p className={ui.subtitle}>{project.client_name || 'Klien belum diisi'} · {project.location || 'Lokasi belum diisi'}</p>
         </div>
-        <button className="btn btn-primary" onClick={openCreate}>+ Tambah RAB</button>
+        <button className={ui.btnPrimary} onClick={openCreate}>+ Tambah RAB</button>
       </div>
 
-      <div className="stats">
-        <div className="stat"><div className="stat-label">Status</div><div className="stat-value" style={{ textTransform: 'capitalize' }}>{project.status}</div></div>
-        <div className="stat"><div className="stat-label">Total RAB</div><div className="stat-value">{rabs.length}</div></div>
-        <div className="stat"><div className="stat-label">Klien</div><div className="stat-value" style={{ fontSize: '1.1rem' }}>{project.client_name || '-'}</div></div>
+      <div className={ui.stats}>
+        <div className={ui.stat}><div className={ui.statLabel}>Status</div><div className={`${ui.statValue} capitalize`}>{project.status}</div></div>
+        <div className={ui.stat}><div className={ui.statLabel}>Total RAB</div><div className={ui.statValue}>{rabs.length}</div></div>
+        <div className={ui.stat}><div className={ui.statLabel}>Klien</div><div className={`${ui.statValue} text-[1.1rem]`}>{project.client_name || '-'}</div></div>
       </div>
 
-      <div className="section-title">
+      <div className={ui.section}>
         <div>
-          <h2>Daftar RAB</h2>
-          <p>Rencana Anggaran Biaya untuk proyek ini.</p>
+          <h2 className={ui.sectionTitle}>Daftar RAB</h2>
+          <p className={ui.sectionText}>Rencana Anggaran Biaya untuk proyek ini.</p>
         </div>
       </div>
 
       {rabs.length === 0 ? (
-        <div className="empty-state">
-          <h3>Belum ada RAB</h3>
-          <p>Buat RAB untuk mulai menyusun anggaran proyek.</p>
-          <button className="btn btn-primary" onClick={openCreate}>Buat RAB</button>
+        <div className={ui.empty}>
+          <h3 className={ui.emptyTitle}>Belum ada RAB</h3>
+          <p className={ui.emptyText}>Buat RAB untuk mulai menyusun anggaran proyek.</p>
+          <button className={ui.btnPrimary} onClick={openCreate}>Buat RAB</button>
         </div>
       ) : (
-        <div className="card-grid">
+        <div className={ui.cardGrid}>
           {rabs.map((r) => (
-            <article key={r.id} className="item-card">
-              <div className="item-card-header">
-                <h3 className="item-card-title"><Link to={`/rabs/${r.id}`}>{r.name}</Link></h3>
-                <span className={`badge badge-${r.status}`}>{r.status}</span>
+            <article key={r.id} className={ui.card}>
+              <div className={ui.cardHeader}>
+                <h3 className={ui.cardTitle}><Link to={`/rabs/${r.id}`} className={ui.cardLink}>{r.name}</Link></h3>
+                <span className={`${ui.badge} ${badgeClass(r.status)}`}>{r.status}</span>
               </div>
-              <div className="item-card-meta">
-                <div className="meta-row"><span className="meta-label">Mulai</span><span className="meta-value">{r.period_start || '-'}</span></div>
-                <div className="meta-row"><span className="meta-label">Selesai</span><span className="meta-value">{r.period_end || '-'}</span></div>
-                <div className="meta-row"><span className="meta-label">Catatan</span><span className="meta-value">{r.notes || '-'}</span></div>
+              <div className={ui.meta}>
+                <div className={ui.metaRow}><span className={ui.metaLabel}>Mulai</span><span className={ui.metaValue}>{r.period_start || '-'}</span></div>
+                <div className={ui.metaRow}><span className={ui.metaLabel}>Selesai</span><span className={ui.metaValue}>{r.period_end || '-'}</span></div>
+                <div className={ui.metaRow}><span className={ui.metaLabel}>Catatan</span><span className={ui.metaValue}>{r.notes || '-'}</span></div>
               </div>
-              <div className="item-card-footer">
-                <Link to={`/rabs/${r.id}`} className="btn btn-secondary btn-sm">Buka Detail</Link>
-                <button className="btn btn-secondary btn-sm" onClick={() => openEdit(r)}>Edit</button>
-                <button className="btn btn-danger btn-sm" onClick={() => onDelete(r.id)}>Hapus</button>
+              <div className="mt-auto flex flex-wrap gap-2 pt-1">
+                <Link to={`/rabs/${r.id}`} className={`${ui.btnSecondary} ${ui.btnSm} no-underline hover:no-underline`}>Buka Detail</Link>
+                <button className={`${ui.btnSecondary} ${ui.btnSm}`} onClick={() => openEdit(r)}>Edit</button>
+                <button className={`${ui.btnDanger} ${ui.btnSm}`} onClick={() => onDelete(r.id)}>Hapus</button>
               </div>
             </article>
           ))}
@@ -110,31 +112,31 @@ export default function ProjectDetailPage() {
       )}
 
       <Modal open={open} title={editingId ? 'Edit RAB' : 'Tambah RAB'} onClose={closeModal}>
-        <form onSubmit={onSubmit} className="form grid2">
-          <label className="field full">Nama RAB
-            <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Contoh: RAB Struktur Bangunan" required />
+        <form onSubmit={onSubmit} className={`${ui.form} ${ui.grid2}`}>
+          <label className={`${ui.field} ${ui.full}`}>Nama RAB
+            <input className={ui.input} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Contoh: RAB Struktur Bangunan" required />
           </label>
-          <label className="field">Tanggal Mulai
-            <input type="date" value={form.period_start} onChange={(e) => setForm({ ...form, period_start: e.target.value })} />
+          <label className={ui.field}>Tanggal Mulai
+            <input className={ui.input} type="date" value={form.period_start} onChange={(e) => setForm({ ...form, period_start: e.target.value })} />
           </label>
-          <label className="field">Tanggal Selesai
-            <input type="date" value={form.period_end} onChange={(e) => setForm({ ...form, period_end: e.target.value })} />
+          <label className={ui.field}>Tanggal Selesai
+            <input className={ui.input} type="date" value={form.period_end} onChange={(e) => setForm({ ...form, period_end: e.target.value })} />
           </label>
-          <label className="field">Status
-            <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as Rab['status'] })}>
+          <label className={ui.field}>Status
+            <select className={ui.input} value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value as Rab['status'] })}>
               <option value="draft">Draft</option>
               <option value="approved">Approved</option>
               <option value="archived">Archived</option>
             </select>
           </label>
           <div />
-          <label className="field full">Catatan
-            <textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Contoh: Estimasi awal untuk pekerjaan pondasi dan struktur..." />
+          <label className={`${ui.field} ${ui.full}`}>Catatan
+            <textarea className={`${ui.input} ${ui.textarea}`} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Contoh: Estimasi awal untuk pekerjaan pondasi dan struktur..." />
           </label>
-          {error && <p className="error full">{error}</p>}
-          <div className="modal-footer full" style={{ padding: 0, border: 0, background: 'transparent' }}>
-            <button type="button" className="btn btn-secondary" onClick={closeModal}>Batal</button>
-            <button type="submit" className="btn btn-primary" disabled={saving}>{saving ? 'Menyimpan...' : editingId ? 'Simpan Perubahan' : 'Buat RAB'}</button>
+          {error && <p className={`${ui.error} ${ui.full}`}>{error}</p>}
+          <div className={ui.modalActions}>
+            <button type="button" className={ui.btnSecondary} onClick={closeModal}>Batal</button>
+            <button type="submit" className={ui.btnPrimary} disabled={saving}>{saving ? 'Menyimpan...' : editingId ? 'Simpan Perubahan' : 'Buat RAB'}</button>
           </div>
         </form>
       </Modal>
