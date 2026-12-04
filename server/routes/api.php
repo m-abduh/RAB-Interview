@@ -19,17 +19,31 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::middleware('auth:api')->group(function () {
-    Route::apiResource('projects', ProjectController::class);
+    Route::get('projects', [ProjectController::class, 'getProjects']);
+    Route::post('projects', [ProjectController::class, 'createProject']);
+    Route::get('projects/{project}', [ProjectController::class, 'getProject']);
+    Route::put('projects/{project}', [ProjectController::class, 'updateProject']);
+    Route::patch('projects/{project}', [ProjectController::class, 'updateProject']);
+    Route::delete('projects/{project}', [ProjectController::class, 'deleteProject']);
 
-    Route::get('projects/{project}/rabs', [RabController::class, 'index']);
-    Route::post('projects/{project}/rabs', [RabController::class, 'store']);
-    Route::apiResource('rabs', RabController::class)->only(['show', 'update', 'destroy']);
+    Route::get('projects/{project}/rabs', [RabController::class, 'getRabs']);
+    Route::post('projects/{project}/rabs', [RabController::class, 'createRab']);
+    Route::get('rabs/{rab}', [RabController::class, 'getRab']);
+    Route::put('rabs/{rab}', [RabController::class, 'updateRab']);
+    Route::patch('rabs/{rab}', [RabController::class, 'updateRab']);
+    Route::delete('rabs/{rab}', [RabController::class, 'deleteRab']);
 
-    Route::get('rabs/{rab}/categories', [RabCategoryController::class, 'index']);
-    Route::post('rabs/{rab}/categories', [RabCategoryController::class, 'store']);
-    Route::apiResource('categories', RabCategoryController::class)->only(['show', 'update', 'destroy']);
+    Route::get('rabs/{rab}/categories', [RabCategoryController::class, 'getCategories']);
+    Route::post('rabs/{rab}/categories', [RabCategoryController::class, 'createCategory']);
+    Route::get('categories/{category}', [RabCategoryController::class, 'getCategory']);
+    Route::put('categories/{category}', [RabCategoryController::class, 'updateCategory']);
+    Route::patch('categories/{category}', [RabCategoryController::class, 'updateCategory']);
+    Route::delete('categories/{category}', [RabCategoryController::class, 'deleteCategory']);
 
-    Route::get('categories/{category}/items', [RabItemController::class, 'index']);
-    Route::post('categories/{category}/items', [RabItemController::class, 'store']);
-    Route::apiResource('items', RabItemController::class)->only(['show', 'update', 'destroy']);
+    Route::get('categories/{category}/items', [RabItemController::class, 'getItems']);
+    Route::post('categories/{category}/items', [RabItemController::class, 'createItem']);
+    Route::get('items/{item}', [RabItemController::class, 'getItem']);
+    Route::put('items/{item}', [RabItemController::class, 'updateItem']);
+    Route::patch('items/{item}', [RabItemController::class, 'updateItem']);
+    Route::delete('items/{item}', [RabItemController::class, 'deleteItem']);
 });

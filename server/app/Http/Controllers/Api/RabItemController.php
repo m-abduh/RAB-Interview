@@ -10,7 +10,7 @@ use Illuminate\Http\JsonResponse;
 
 class RabItemController extends Controller
 {
-    public function index(RabCategory $category): JsonResponse
+    public function getItems(RabCategory $category): JsonResponse
     {
         $this->authorizeCategory($category);
         $items = $category->items()->latest()->get()->map(fn ($item) => $this->withSubtotal($item));
@@ -18,7 +18,7 @@ class RabItemController extends Controller
         return response()->json(['data' => $items]);
     }
 
-    public function store(RabItemRequest $request, RabCategory $category): JsonResponse
+    public function createItem(RabItemRequest $request, RabCategory $category): JsonResponse
     {
         $this->authorizeCategory($category);
         $item = $category->items()->create($request->validated());
@@ -26,14 +26,14 @@ class RabItemController extends Controller
         return response()->json(['message' => 'Item created.', 'data' => $this->withSubtotal($item)], 201);
     }
 
-    public function show(RabItem $item): JsonResponse
+    public function getItem(RabItem $item): JsonResponse
     {
         $this->authorizeItem($item);
 
         return response()->json(['data' => $this->withSubtotal($item)]);
     }
 
-    public function update(RabItemRequest $request, RabItem $item): JsonResponse
+    public function updateItem(RabItemRequest $request, RabItem $item): JsonResponse
     {
         $this->authorizeItem($item);
         $item->update($request->validated());
@@ -41,7 +41,7 @@ class RabItemController extends Controller
         return response()->json(['message' => 'Item updated.', 'data' => $this->withSubtotal($item->fresh())]);
     }
 
-    public function destroy(RabItem $item): JsonResponse
+    public function deleteItem(RabItem $item): JsonResponse
     {
         $this->authorizeItem($item);
         $item->delete();

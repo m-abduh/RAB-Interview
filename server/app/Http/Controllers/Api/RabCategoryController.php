@@ -10,7 +10,7 @@ use Illuminate\Http\JsonResponse;
 
 class RabCategoryController extends Controller
 {
-    public function index(Rab $rab): JsonResponse
+    public function getCategories(Rab $rab): JsonResponse
     {
         $this->authorizeRab($rab);
         $categories = $rab->categories()->withCount('items')->orderBy('sort_order')->get();
@@ -18,7 +18,7 @@ class RabCategoryController extends Controller
         return response()->json(['data' => $categories]);
     }
 
-    public function store(RabCategoryRequest $request, Rab $rab): JsonResponse
+    public function createCategory(RabCategoryRequest $request, Rab $rab): JsonResponse
     {
         $this->authorizeRab($rab);
         $category = $rab->categories()->create([
@@ -29,7 +29,7 @@ class RabCategoryController extends Controller
         return response()->json(['message' => 'Category created.', 'data' => $category], 201);
     }
 
-    public function show(RabCategory $category): JsonResponse
+    public function getCategory(RabCategory $category): JsonResponse
     {
         $this->authorizeCategory($category);
         $category->load('items');
@@ -37,7 +37,7 @@ class RabCategoryController extends Controller
         return response()->json(['data' => $category]);
     }
 
-    public function update(RabCategoryRequest $request, RabCategory $category): JsonResponse
+    public function updateCategory(RabCategoryRequest $request, RabCategory $category): JsonResponse
     {
         $this->authorizeCategory($category);
         $category->update($request->validated());
@@ -45,7 +45,7 @@ class RabCategoryController extends Controller
         return response()->json(['message' => 'Category updated.', 'data' => $category->fresh()]);
     }
 
-    public function destroy(RabCategory $category): JsonResponse
+    public function deleteCategory(RabCategory $category): JsonResponse
     {
         $this->authorizeCategory($category);
         $category->delete();

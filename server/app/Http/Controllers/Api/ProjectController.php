@@ -9,7 +9,7 @@ use Illuminate\Http\JsonResponse;
 
 class ProjectController extends Controller
 {
-    public function index(): JsonResponse
+    public function getProjects(): JsonResponse
     {
         $projects = Project::query()
             ->where('user_id', auth('api')->id())
@@ -20,7 +20,7 @@ class ProjectController extends Controller
         return response()->json(['data' => $projects]);
     }
 
-    public function store(ProjectRequest $request): JsonResponse
+    public function createProject(ProjectRequest $request): JsonResponse
     {
         $project = Project::create([
             ...$request->validated(),
@@ -34,7 +34,7 @@ class ProjectController extends Controller
         ], 201);
     }
 
-    public function show(Project $project): JsonResponse
+    public function getProject(Project $project): JsonResponse
     {
         $this->authorizeOwner($project);
 
@@ -43,7 +43,7 @@ class ProjectController extends Controller
         return response()->json(['data' => $project]);
     }
 
-    public function update(ProjectRequest $request, Project $project): JsonResponse
+    public function updateProject(ProjectRequest $request, Project $project): JsonResponse
     {
         $this->authorizeOwner($project);
         $project->update($request->validated());
@@ -54,7 +54,7 @@ class ProjectController extends Controller
         ]);
     }
 
-    public function destroy(Project $project): JsonResponse
+    public function deleteProject(Project $project): JsonResponse
     {
         $this->authorizeOwner($project);
         $project->delete();

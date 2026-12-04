@@ -10,7 +10,7 @@ use Illuminate\Http\JsonResponse;
 
 class RabController extends Controller
 {
-    public function index(Project $project): JsonResponse
+    public function getRabs(Project $project): JsonResponse
     {
         $this->authorizeProject($project);
         $rabs = $project->rabs()->withCount('categories')->latest()->get();
@@ -18,7 +18,7 @@ class RabController extends Controller
         return response()->json(['data' => $rabs]);
     }
 
-    public function store(RabRequest $request, Project $project): JsonResponse
+    public function createRab(RabRequest $request, Project $project): JsonResponse
     {
         $this->authorizeProject($project);
         $rab = $project->rabs()->create([
@@ -29,7 +29,7 @@ class RabController extends Controller
         return response()->json(['message' => 'RAB created.', 'data' => $rab], 201);
     }
 
-    public function show(Rab $rab): JsonResponse
+    public function getRab(Rab $rab): JsonResponse
     {
         $this->authorizeRab($rab);
         $rab->load(['categories.items', 'project:id,name']);
@@ -37,7 +37,7 @@ class RabController extends Controller
         return response()->json(['data' => $this->withTotals($rab)]);
     }
 
-    public function update(RabRequest $request, Rab $rab): JsonResponse
+    public function updateRab(RabRequest $request, Rab $rab): JsonResponse
     {
         $this->authorizeRab($rab);
         $rab->update($request->validated());
@@ -45,7 +45,7 @@ class RabController extends Controller
         return response()->json(['message' => 'RAB updated.', 'data' => $rab->fresh()]);
     }
 
-    public function destroy(Rab $rab): JsonResponse
+    public function deleteRab(Rab $rab): JsonResponse
     {
         $this->authorizeRab($rab);
         $rab->delete();
